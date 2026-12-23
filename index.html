@@ -52,7 +52,16 @@
 </form>
 <div class="panel"><h3>หน่วยที่บันทึกไว้</h3><div id="unitList" class="records empty">ยังไม่มีหน่วย</div></div>
 </section>
-<section class="panel tools"><h3>เครื่องมือข้อมูล</h3><p class="muted">ส่งออกไฟล์สำรอง JSON หรือเคลียร์ข้อมูลทดสอบทั้งหมดในเครื่องนี้</p><div class="actions"><button id="exportBtn" class="secondary">ส่งออกข้อมูลสำรอง</button><button id="clearBtn" class="danger">ล้างข้อมูลทดสอบ</button></div><p class="hint">ไฟล์สำรองที่ส่งออกจะมีข้อมูลทั้งหมดที่บันทึกในต้นแบบ โปรดอย่าใส่ข้อมูลส่วนบุคคลหรือเหตุจริง</p></section>
+<section class="panel tools"><h3>เครื่องมือข้อมูล</h3><p class="muted">ส่งออกไฟล์สำรอง JSON หรือเคลียร์ข้อมูลทดสอบทั้งหมดในเครื่องนี้</p><div class="actions">
+  <button id="exportBtn" class="secondary">ส่งออกข้อมูลสำรอง</button>
+  <button id="importBtn" class="secondary">นำเข้าข้อมูลสำรอง</button>
+  <button id="clearBtn" class="danger">ล้างข้อมูลทดสอบ</button>
+</div>
+
+<input id="importFile" type="file" accept=".json,application/json" hidden>
+<p class="hint">ไฟล์สำรองที่ส่งออกจะมีข้อมูลทั้งหมดที่บันทึกในต้นแบบ โปรดอย่าใส่ข้อมูลส่วนบุคคลหรือเหตุจริง</p>
+</section>
+
 </main>
 <footer><span>FR-DORS · Prototype 0.1</span><span>ไม่ใช่ระบบปฏิบัติการจริง</span></footer>
 <div id="toast" role="status" class="toast" aria-live="polite"></div>
