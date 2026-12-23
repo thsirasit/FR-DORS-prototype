@@ -1,0 +1,60 @@
+<!doctype html>
+<html lang="th">
+<head>
+<meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+<meta name="theme-color" content="#101820"><meta name="description" content="FR-DORS offline prototype">
+<link rel="manifest" href="manifest.json"><link rel="stylesheet" href="styles.css">
+<title>FR-DORS | ศูนย์ปฏิบัติการ</title>
+</head>
+<body>
+<header class="top"><div class="brand"><span class="mark">FR</span><div><b>FR-DORS</b><small>Fire & Rescue Operations</small></div></div><span id="net" class="pill">กำลังตรวจสอบ</span></header>
+<main>
+<section class="welcome"><p class="eyebrow">MOBILE OPERATIONS SYSTEM</p><h1>ศูนย์ปฏิบัติการ<br>กู้ภัยและดับเพลิง</h1><p>ต้นแบบออฟไลน์ · ใช้ข้อมูลสมมติเท่านั้น</p></section>
+<nav class="tabs" aria-label="เมนูหลัก">
+<button class="tab active" data-view="dashboard">ภาพรวม</button><button class="tab" data-view="incidents">รับแจ้งเหตุ</button><button class="tab" data-view="radio">บันทึกวิทยุ</button><button class="tab" data-view="units">สถานะหน่วย</button>
+</nav>
+<section id="dashboard" class="view">
+<div class="sectionhead"><div><p class="eyebrow">OVERVIEW</p><h2>ภาพรวมการปฏิบัติงาน</h2></div><span class="chip">LOCAL</span></div>
+<div class="stats"><article class="stat"><span>เหตุที่บันทึก</span><strong id="incidentCount">0</strong></article><article class="stat"><span>บันทึกวิทยุ</span><strong id="radioCount">0</strong></article><article class="stat"><span>หน่วยทั้งหมด</span><strong id="unitCount">0</strong></article></div>
+<div class="panel"><h3>สถานะข้อมูล</h3><p id="storageStatus">กำลังตรวจสอบพื้นที่จัดเก็บในเครื่อง…</p><p class="muted">รายการจะอยู่ในเบราว์เซอร์เครื่องนี้เท่านั้น ยังไม่มีการซิงก์ไปศูนย์กลาง</p></div>
+<div class="panel"><div class="sectionhead"><h3>รายการเหตุล่าสุด</h3><button class="linkbtn" data-goto="incidents">ดูทั้งหมด</button></div><div id="recentIncidents" class="empty">ยังไม่มีรายการ — สร้างเหตุทดสอบได้จากเมนูรับแจ้งเหตุ</div></div>
+</section>
+<section id="incidents" class="view hidden">
+<div class="sectionhead"><div><p class="eyebrow">DISPATCH</p><h2>รับแจ้งเหตุ</h2></div><span class="chip">ออฟไลน์</span></div>
+<form id="incidentForm" class="panel form">
+<label>ประเภทเหตุ<select name="type" required><option value="">เลือกประเภทเหตุ</option><option>อัคคีภัย</option><option>อุบัติเหตุจราจร</option><option>เจ็บป่วยฉุกเฉิน</option><option>กู้ภัย/ช่วยเหลือ</option><option>ภัยพิบัติ</option><option>เหตุอื่น ๆ</option></select></label>
+<label>สถานที่ (ข้อมูลสมมติ)<input name="location" placeholder="เช่น ถนนตัวอย่าง จุดทดสอบ" required maxlength="120"></label>
+<label>รายละเอียด<input name="details" placeholder="สรุปข้อมูลที่ได้รับแจ้ง" maxlength="240"></label>
+<label>ผู้บันทึก / รหัสเรียก<input name="reporter" placeholder="เช่น COMM-TEST" maxlength="60"></label>
+<button class="primary" type="submit">บันทึกรายการทดสอบ</button>
+<p class="hint">ระบบจะสร้างรหัสชั่วคราวในเครื่อง ไม่ใช่เลขรับแจ้งเหตุอย่างเป็นทางการ</p>
+</form>
+<div class="panel"><h3>รายการเหตุ</h3><div id="incidentList" class="records empty">ยังไม่มีรายการ</div></div>
+</section>
+<section id="radio" class="view hidden">
+<div class="sectionhead"><div><p class="eyebrow">RADIO LOG</p><h2>บันทึกวิทยุ</h2></div><span class="chip">LOCAL</span></div>
+<form id="radioForm" class="panel form">
+<label>ช่องวิทยุ / ความถี่<input name="channel" placeholder="เช่น TEST-01" required maxlength="40"></label>
+<label>ผู้ส่ง / หน่วย<input name="sender" placeholder="เช่น หน่วยทดสอบ 1" required maxlength="80"></label>
+<label>ผู้รับ / ปลายทาง<input name="recipient" placeholder="เช่น ศูนย์ทดสอบ" maxlength="80"></label>
+<label>ข้อความสื่อสาร<textarea name="message" placeholder="ข้อความสมมติสำหรับทดสอบ" required maxlength="500" rows="3"></textarea></label>
+<button class="primary" type="submit">บันทึกวิทยุทดสอบ</button>
+</form>
+<div class="panel"><h3>รายการบันทึกวิทยุ</h3><div id="radioList" class="records empty">ยังไม่มีรายการ</div></div>
+</section>
+<section id="units" class="view hidden">
+<div class="sectionhead"><div><p class="eyebrow">UNIT STATUS</p><h2>สถานะหน่วย</h2></div><span class="chip">ตัวอย่าง</span></div>
+<form id="unitForm" class="panel form">
+<label>รหัสหน่วย<input name="name" placeholder="เช่น RESCUE-TEST-01" required maxlength="60"></label>
+<label>สถานะ<select name="status" required><option>พร้อมปฏิบัติ</option><option>กำลังออกเหตุ</option><option>ถึงที่เกิดเหตุ</option><option>กลับฐาน</option><option>ไม่พร้อมปฏิบัติ</option></select></label>
+<label>หมายเหตุ<input name="note" placeholder="ข้อมูลสมมติเท่านั้น" maxlength="180"></label>
+<button class="primary" type="submit">บันทึกสถานะหน่วย</button>
+</form>
+<div class="panel"><h3>หน่วยที่บันทึกไว้</h3><div id="unitList" class="records empty">ยังไม่มีหน่วย</div></div>
+</section>
+<section class="panel tools"><h3>เครื่องมือข้อมูล</h3><p class="muted">ส่งออกไฟล์สำรอง JSON หรือเคลียร์ข้อมูลทดสอบทั้งหมดในเครื่องนี้</p><div class="actions"><button id="exportBtn" class="secondary">ส่งออกข้อมูลสำรอง</button><button id="clearBtn" class="danger">ล้างข้อมูลทดสอบ</button></div><p class="hint">ไฟล์สำรองที่ส่งออกจะมีข้อมูลทั้งหมดที่บันทึกในต้นแบบ โปรดอย่าใส่ข้อมูลส่วนบุคคลหรือเหตุจริง</p></section>
+</main>
+<footer><span>FR-DORS · Prototype 0.1</span><span>ไม่ใช่ระบบปฏิบัติการจริง</span></footer>
+<div id="toast" role="status" class="toast" aria-live="polite"></div>
+<script src="app.js"></script>
+</body></html>

@@ -1,0 +1,10 @@
+{
+  "name": "FR-DORS ศูนย์ปฏิบัติการกู้ภัย",
+  "short_name": "FR-DORS",
+  "start_url": "./index.html",
+  "display": "standalone",
+  "background_color": "#0c1218",
+  "theme_color": "#101820",
+  "lang": "th",
+  "description": "ต้นแบบระบบปฏิบัติการและบันทึกเหตุแบบออฟไลน์"
+}
